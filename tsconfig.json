@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "module": "esnext",
+    "esModuleInterop": true,
+    "paths": {
+      "@/*": ["./*"],
+      "@db/*": [".prisma/generated/*"]
+    }
+  },
+  
+}

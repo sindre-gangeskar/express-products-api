@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../.prisma/generated/"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Category {
+  id   Int    @id @default(autoincrement())
+  name String @unique
+  product Product[]
+
+  @@map("categories")
+}
+
+model Product {
+  id   Int    @id @default(autoincrement())
+  name String @unique
+  description String? @db.LongText
+  price Int?
+  img_url String?
+  categoryId Int
+  Category Category @relation(fields: [categoryId], references: [id])
+  brandId Int
+  Brand Brand @relation(fields: [brandId], references: [id])
+  @@map("products")
+}
+
+model Brand {
+  id Int @id @default(autoincrement())
+  name String @unique
+  Product Product[]
+  @@map("brands")
+}
